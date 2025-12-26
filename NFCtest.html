@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="readNFCTag()">读取 NFC 标签</button>
+  <div id="result"></div>
+
+  <script>
+    async function readNFCTag() {
+      try {
+        // 检测浏览器是否支持 Web NFC
+        if (!("NDEFReader" in window)) {
+          throw new Error("当前浏览器不支持 Web NFC");
+        }
+
+        const reader = new NDEFReader();
+        
+        // 监听 NFC 标签扫描事件
+        reader.addEventListener("reading", ({ message }) => {
+          const record = message.records[0];
+          const decoder = new TextDecoder();
+          const text = decoder.decode(record.data);
+          document.getElementById("result").innerText = `读取内容：${text}`;
+        });
+
+        // 启动 NFC 扫描
+        await reader.scan();
+      } catch (error) {
+        alert(`NFC 读取失败：${error}`);
+      }
+    }
+  </script>
+</body>
+</html>

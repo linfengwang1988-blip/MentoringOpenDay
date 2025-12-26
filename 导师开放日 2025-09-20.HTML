@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png"
+        href="https://prod-21.westus.logic.azure.com:443/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=The%20web%20Apps/Mentoring%20Open%20Day/HTML%20Source/导师.png">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />  锁定手指缩放-->
+    <meta http-equiv="nocache" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>RMDx Hangzhou 杭州导师开放日系统</title>
+    <style>
+        td {
+            border-radius: 0px;
+
+
+        }
+
+        * {
+            padding: 0%;
+            margin: 0%;
+            border: 0px;
+            border-radius: 5px;
+        }
+
+        /* 设置背景图片 */
+        body {
+            background-image: url('https://prod-21.westus.logic.azure.com:443/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=The%20web%20Apps/Mentoring%20Open%20Day/HTML%20Source/Background.jpg');
+        }
+
+        /*   等待动画样式 */
+        .waitting {
+            position: fixed;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-content: center;
+            z-index: 887;
+            display: none;
+            /* 默认隐藏 */
+        }
+
+        /* 转圈动画样式 */
+        .spinner-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+        
+        textarea{
+            font-size: 16px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /*    登入器样式 */
+        .Login_Div {
+            background-color: rgba(0, 0, 0, 0.0);
+            align-content: center;
+            z-index: 886;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+            /* 偏移自身宽高的50% */
+            width: 90%;
+
+
+        }
+
+        .Login-Form {
+            margin: auto;
+            width: 30%;
+            min-width: 360px;
+            height: auto;
+            padding-top: 30px;
+            padding-bottom: 40px;
+            background: rgba(255, 255, 255, 0.6);
+            /* 背景颜色 */
+            border-radius: 8px;
+            /* 圆角半径 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            /* 阴影效果 */
+            overflow: hidden;
+            /* 确保内容不会超出圆角 */
+        }
+
+        .Login-Form input[type="text"],
+        .Login-Form input[type="number"],
+        .Login-Form select {
+            width: 65%;
+            height: 30px;
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-bottom: 0px;
+            padding-top: 0px;
+            margin-bottom: 36px;
+            border-radius: 5px;
+            border: 1px solid black;
+        }
+
+        /* .Login-Form input[type="number"] {
+            width: 75%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        } */
+
+        .submit,
+        .login,
+        .msg,
+        .next,
+        .BacktoLogin {
+
+            width: 60px;
+            height: 40px;
+            background-color: rgb(35, 56, 76);
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: background-color 0.3s, transform 0.3s;
+            display: none;
+        }
+
+        .submit:disabled,
+        .login:disabled,
+        .msg:disabled,
+        .next:disabled,
+        .BacktoLogin:disabled {
+
+            width: 60px;
+            height: 40px;
+            background-color: rgb(169, 170, 170);
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: background-color 0.3s, transform 0.3s;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 正文布局风格 */
+        .MainBox {
+            width: 50%;
+            min-width: 330px;
+            /* 根据需要调整宽度 */
+            background-color:
+                rgba(243, 243, 243, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-top: 20px;
+            margin-top: 60px;
+            margin-bottom: 10px;
+            display: none;
+            /* none; */
+        }
+
+        Question {
+            font-weight: bold;
+
+        }
+
+        .Submit-Form input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: solid 1px;
+            border-radius: 5px;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.2);
+            /* 调整缩放比例 */
+            -webkit-transform: scale(1.2);
+            /* Safari 和 Chrome */
+            -moz-transform: scale(1.2);
+            /* Firefox */
+            -ms-transform: scale(1.2);
+            /* IE 9 */
+
+            margin-right: 5px;
+            accent-color: #004c97;
+        }
+
+        .Submit-Form select {
+            width: 90%;
+            padding: 0px;
+            margin-bottom: 20px;
+            border: solid 1px;
+            border-radius: 5px;
+        }
+
+        .Submit-Form input[type="number"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: solid 1px;
+        }
+
+        .Submit-Form textarea {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 0px;
+            border-radius: 5px;
+            border-color: black;
+        }
+
+        /* 图片上传效果 */
+        #image-before-Box {
+            text-align: center;
+        }
+
+        #image-before {
+            background: #64a1db;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .已锁定,
+        .可预约 {
+            border: 1px rgb(81, 81, 81) solid;
+            font-size: small;
+            padding: 2px 5px 2px 5px;
+            background-color: rgb(3, 91, 44);
+            color: white;
+            font-weight: bolder;
+            width: 51px;
+
+
+        }
+
+        .已锁定
+
+        /* ,.可预约:disabled   */
+            {
+            background-color: rgb(220, 221, 221);
+            color: rgb(59, 59, 59);
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- 获取网址中的参数模块 -->
+    <script>
+        function GetQueryString(name) {
+            var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+            var r = window.location.search.substr(1).match(reg);
+            if (r != null) return unescape(r[2]); return null;
+        }
+    </script>
+</head>
+
+<body>
+    <!--   //空白图片 -->
+    <img ID="NoIMG" style='display: none;' alt="空白图片"
+        src="https://prod-21.westus.logic.azure.com:443/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=/Idea System/HTML Source/无图.png" />
+
+    <!-- //页眉内容 -->
+    <table style='width:100%;margin:0;padding:0;position:fixed;left:0;top:0;z-index:888;border:0' cellpadding="0"
+        cellspacing="0">
+        <tr>
+            <td style='background:#000075;height:48px;color:white;vertical-align:middle;width:100px' cellspacing="0"
+                cellpadding="0">
+                <!--   雅培Logo -->
+                <img style='margin-left:10px;vertical-align:middle;width: 120px; ' alt="组织徽标"
+                    src="https://prod-21.westus.logic.azure.com/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=/Power%20Platform%20Photo%20Library/%E6%96%87%E4%BB%B6%E8%BD%AC%E5%85%AC%E7%BD%91%E5%AD%98%E6%94%BE%E7%A9%BA%E9%97%B4/Abbott_Logo.png" />
+            </td>
+            <td
+                style='background:#000075;height:48px;color:white;vertical-align:middle;font-size:15px;;padding-left:20px;font-weight:bold'>
+                <Span style="font-size: 16px;">杭州工厂导师开放日系统</Span>
+            </td>
+        </tr>
+        <!--        <tr>
+            <td colspan="2" style="background: #eee;padding:0px;">
+                <div style="border:0px solid;width:70px;margin:0;float:right;padding:2px 10px 5px 10px"
+                    class="hover-color" title="提交数据">
+                    <a onclick="SubmitDeliveryDates()"
+                        style="color: #555; font-size: initial; cursor: pointer; height: 25px; ">📤 提交</a>
+                </div>
+
+            </td>
+        </tr> -->
+    </table>
+    <!-- waiting模块 -->
+    <div class="waitting" id="waitting">
+        <div class="spinner-container" style="background-color: #004b9700;">
+            <div class="spinner"></div>
+            <p class="loading-text;" style="color: white;margin-top: 20px;text-align: center;">
+                数据处理中，请稍候...</p>
+        </div>
+    </div>
+    <!-- 确认模块 -->
+
+    <div class="Login_Div" ID="confirm_Box" style="display:none;height: 100%;width: 100%;">
+        <div class="Login-Form"
+            style="background-color: white;height: 250px;width: 300px;text-align: center;padding-top: 0px;">
+            <div style="background-color: #004c97; height: 40px;width: 100%;border-radius: 0px;align-content: center;">
+                <label style="font-size: medium;font-weight: bolder;color: white;">确认预约</label>
+            </div>
+            <div id="confirmtext"
+                style="display: flex;flex-wrap: wrap;flex-direction: row;height: 160px;padding-left: 20px;padding-right: 20px;text-align: left;align-content: space-between;;margin-top: 10px;">
+            </div>
+
+            <div style=" display: flex;flex-wrap: wrap;flex-direction: row;margin-top: 10px;"><button class="login"
+                    style="display: block;margin: auto;margin-top: 10px;width:90px;background-color: rgb(78, 77, 77);"
+                    onclick=" $('#confirm_Box').css('display','none');">取消</button>
+                <button class="login" ID="确认" style="display: block;margin: auto;margin-top: 10px;width:90px;" disabled
+                    onclick="button_Submit(selectedID,BookNo); $('#confirm_Box').css('display','none');">确认</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!--  <div class="spinner-container" ID="confirm_Box" style="display:none">
+        <div class="Login-Form"
+            style="background-color: white;height: 200px;width: 300px;text-align: center;padding-top: 0px;">
+            <div style="background-color: #004c97; height: 40px;width: 100%;border-radius: 0px;align-content: center;">
+                <label style="font-size: medium;font-weight: bolder;color: white;">确认预约</label>
+            </div>
+            <div id="confirmtext"
+                style=" display: flex;flex-wrap: wrap;flex-direction: row;height: 120px;padding-left: 20px;padding-right: 20px;text-align: left;align-content: center;">
+
+            </div>
+            <div style=" display: flex;flex-wrap: wrap;flex-direction: row;"><button class="login"
+                    style="display: block;margin: auto;margin-top: 10px;width:90px;background-color: rgb(78, 77, 77);"
+                    onclick=" $('#confirm_Box').css('display','none');">取消</button>
+                <button class="login" style="display: block;margin: auto;margin-top: 10px;width:90px;"
+                    onclick="button_Submit(selectedID)">确认</button>
+            </div>
+        </div>
+
+    </div> -->
+
+    <!-- login模块登入UPI跟姓名 -->
+    <div class="Login_Div" style="display: block">
+        <div class="input_div" style="margin-top: 0px;margin-bottom: 30px; text-align: center;">
+            <label style="font-weight: bold;font-size: 25px;color:rgb(204, 153, 0)">欢迎使用导师开放日系统</label><label
+                ID="Class_Name" style="font-weight: bold;font-size: 20px;"></label>
+        </div>
+
+        <form class="Login-Form" id="Login-Form">
+
+            <div class="input_div" style="margin-top: 20px;margin-bottom: 0px; text-align: center;">
+                <input type="text" ID="UPI" placeholder="请输入您的UPI或工号" required>
+                <input type="text" ID="name" placeholder="请输入您的中文姓名" required>
+            </div>
+            <div class="input_div" style="margin: auto;text-align: center;"><input type="text" ID="email"
+                    placeholder="请输入您的邮箱，如无则填“N/A”"></div>
+            <button class="login" style="display: block;margin: auto;margin-top: 10px;width:200px;"
+                type="login">点击登入</button>
+
+        </form>
+
+    </div>
+
+
+    <div class="MainBox" ID="MainBox" style="display: none;width: 50%;min-width: 330px;;height: 100%;">
+        <form class="Submit-Form" id="Submit-Form">
+            <label style="font-weight: bolder;font-size: medium" name="Question"
+                ID="Question">本期导师资源如下，请尽快选择自己心仪的导师，先到先得！</label>
+            <div style="display: flex;align-content: end;justify-content: start;"><input
+                    style="margin-top:5px;border: solid black 1px; display: block; height: 30px;width: 60px;color: #009bde;"
+                    value="刷新数据" type="button" onclick="$('.waitting').css('display','block');collect_Mentoring_List()">
+            </div>
+            <Div ID="selectitem"
+                style="margin-top: 20px; display: flex;flex-wrap: wrap;flex-direction: column;row-gap: 10px;">
+
+            </Div>
+
+            <div style="text-align: start;"><button class="submit" ID="submit"
+                    style="display: none;margin: auto;margin-top: 40px;margin-bottom: 30px;width: 200px;"
+                    type="submit">点击预约</button>
+
+            </div>
+        </form>
+
+    </div>
+
+
+
+    <script>
+
+       
+
+            function Titlechange () {
+                if ($('#message').val())
+                 { $('#确认').prop('disabled', false);
+                  $('#message').css('border','1px solid black');
+                  }
+                else {
+                    $('#确认').prop('disabled', true);
+                    $('#message').css('border','1px solid red');
+                }
+            }
+        ;
+
+
+        function formatDate(dateStr) {
+            // 创建 Date 对象
+            var date = new Date(dateStr);
+
+            // 获取月份和日期
+            var month = date.getMonth() + 1; // 月份从0开始，所以需要加1
+            var day = date.getDate();
+
+            // 格式化月份和日期为两位数
+            month = month < 10 ? "0" + month : month;
+            day = day < 10 ? "0" + day : day;
+
+            // 拼接成所需的格式
+            return month + "/" + day;
+        };
+
+
+        function collect_Mentoring_List() {
+            $.ajax({
+                url: 'https://prod-62.westus.logic.azure.com/workflows/d1a7a9f0651f484eaddf40ae384cd379/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_Jsh8k2gdC866LE1hZrBKBWZYY5M6xj3Lf9M65DLwfM&Function=getdata',
+                method: 'GET',
+                // async:true,
+                success(response) {
+                    getdata = response; //自动解析JSON为对象 
+                    I_Have_Selected = false;
+                    if (getdata.length !== 0) {
+                        getdata.forEach(el => {
+
+                            if ((el.OData__x9884__x5b9a__x4eba__x59d3__x54 + el.OData__x9884__x5b9a__x4eba_UPI == inputinfo.name + inputinfo.UPI) || (el.OData__x6863__x671f_2_x9884__x5b9a__x41 + el.OData__x6863__x671f_2_x9884__x5b9a__x4 == inputinfo.name + inputinfo.UPI)) { I_Have_Selected = true }
+
+
+                        });
+                        //按照日期排序，次要按照备注排序f   
+                        getdata.sort(function (a, b) {
+                            if (new Date(a.OData__x53ef__x9009__x65e5__x671f_) < new Date(b.OData__x53ef__x9009__x65e5__x671f_)) return -1;
+                            if (new Date(a.OData__x53ef__x9009__x65e5__x671f_) > new Date(b.OData__x53ef__x9009__x65e5__x671f_)) return 1;
+                            return a.OData__x6863__x671f__x5907__x6ce8_.Value.localeCompare(b.OData__x6863__x671f__x5907__x6ce8_.Value)
+                        });
+                        let html =
+                            getdata.map(item => (
+                                $('<Span Style="padding:0px 5px 0px 5px; align-content: center; height:28px; border:' + IScanBook(item).border_weight + 'px solid #004c97;"><input ' + IScanBook(item).checked_staus + ' name="' + (IScanBook(item).checked_staus == 'checked' ? '' : 'selectitem') + '" type="radio" Value="' + item.ID + '" peoplename="' + item.Title + '" Booked_by="' + item.OData__x9884__x5b9a__x4eba_UPI + item.OData__x9884__x5b9a__x4eba__x59d3__x54 + '" ID="' + item.ID + '"' + IScanBook(item).disabled + '><div style="width:60px;display:inline-block" ><label  for="' + item.ID + '" style="margin-left:0px;margin-right:0px">' + item.Title + '</Label></div><div style="width:170px;display:inline-block" ><label  for="' + item.ID + '" style="margin-left:0px;">' + formatDate(item.OData__x53ef__x9009__x65e5__x671f_) + `${" "}` + item.OData__x6863__x671f__x5907__x6ce8_.Value + '</Label></div>' + IScanBook(item).status + '</Span>   <Span Style="padding:0px 5px 0px 5px; align-content: center; height:28px; border:' + IScanBook_2(item).border_weight + 'px solid #004c97;"><input ' + IScanBook_2(item).checked_staus + ' name="' + (IScanBook_2(item).checked_staus == 'checked' ? '' : 'selectitem') + '" type="radio" Value="' + item.ID + '" peoplename="' + item.Title + '" Booked_by="' + item.OData__x9884__x5b9a__x4eba_UPI + item.OData__x9884__x5b9a__x4eba__x59d3__x54 + '" ID="' + item.ID + '"' + IScanBook_2(item).disabled + '><div style="width:60px;display:inline-block" ><label  for="' + item.ID + '" style="margin-left:0px;margin-right:0px">' + item.Title + '</Label></div><div style="width:170px;display:inline-block" ><label  for="' + item.ID + '" style="margin-left:0px;">' + formatDate(item.OData__x53ef__x9009__x65e5__x671f_) + `${" "}` + item.OData__x53ef__x9009__x6863__x671f_2.Value + '</Label></div>' + IScanBook_2(item).status + '</Span>')
+                            ));
+                        $('#selectitem').html(html);
+
+                        // if (!I_Have_Selected) { $('#submit').css('display', 'block') } else { $('#submit').css('display', 'none') };
+
+                        $('.waitting').css('display', 'none');
+
+                    }
+                    else {
+                        alert('当前无课程可供选择！');
+                        ; $('.waitting').css('display', 'none');
+                    }
+
+                },
+
+                error(xhr) {
+                    console.error(xhr.status);
+                    alert('网络请求异常，请稍后重试');
+                    ; $('.waitting').css('display', 'none');
+                }
+            })
+        };
+        $(document).ready(function () {
+            collect_Mentoring_List();
+            $("button[type='submit']").click(
+
+                function (event) {
+                    // Step1:阻止按钮默认行为（包括可能的reset功能）
+                    event.preventDefault();
+                    $('.waitting').css('display', 'block');
+                    $.ajax({
+                        url: 'https://prod-62.westus.logic.azure.com/workflows/d1a7a9f0651f484eaddf40ae384cd379/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_Jsh8k2gdC866LE1hZrBKBWZYY5M6xj3Lf9M65DLwfM&Function=writedata&ID=' + $("input[name='selectitem']:checked").val() + '&UPI=' + inputinfo.UPI + '&name=' + inputinfo.name + '&email=' + inputinfo.email,
+                        method: 'GET',
+                        success(response) {
+                            feedbackinfo = response; //自动解析JSON为对象 
+                            /*    debugger */
+                            if (feedbackinfo.状态 == "抢订成功") {
+                                collect_Mentoring_List();
+                                alert("恭喜您，预约成功！")
+                            }
+                            else {
+                                collect_Mentoring_List();
+                                alert("对不起，您选择的导师已经被预约，请更换后重新提交，谢谢！");
+                            }
+
+                            $('.waitting').css('display', 'none');
+
+
+                        },
+
+                        error(xhr) {
+                            console.error(xhr.status);
+                            alert('网络请求异常，请稍后重试');
+                            $('waitting').css('display', 'none');
+                        }
+                    });
+
+                });
+
+
+        });
+
+
+        function button_Submit(a, b) {
+
+            if (I_Have_Selected) {
+                alert("您已有预约导师（见蓝色高亮框），请勿重复预约，谢谢！");
+                return
+            };
+
+            $('.waitting').css('display', 'block');
+            $.ajax({
+                url: 'https://prod-62.westus.logic.azure.com/workflows/d1a7a9f0651f484eaddf40ae384cd379/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_Jsh8k2gdC866LE1hZrBKBWZYY5M6xj3Lf9M65DLwfM&Function=writedata&ID=' + a + '&UPI=' + inputinfo.UPI + '&name=' + inputinfo.name + '&email=' + myinfo[0].field_23 + '&Supervisor_Email=' + myinfo[0].OData__x76f4__x5c5e__x4e0a__x53f8__x90 + '&BookNo=' + BookNo+'&Title=' + $('#message').val(),
+                method: 'GET',
+                success(response) {
+                    feedbackinfo = response; //自动解析JSON为对象 
+                    /*    debugger */
+                    if (feedbackinfo.状态 == "抢订成功") {
+                        collect_Mentoring_List();
+                        alert("恭喜您，预约成功！")
+                    }
+                    else {
+                        collect_Mentoring_List();
+                        alert("对不起，您选择的导师已经被预约，请更换后重新提交，谢谢！");
+                    }
+
+                    $('.waitting').css('display', 'none');
+
+
+                },
+
+                error(xhr) {
+                    console.error(xhr.status);
+                    alert('网络请求异常，请稍后重试');
+                    $('waitting').css('display', 'none');
+                }
+            });
+        }
+
+    </script>
+
+
+    <!-- UPI与姓名验证 -->
+
+    <script>
+        var inputinfo = "";
+        var selectinfo
+        $(document).ready(function () {
+            /* 设置默认UPI与姓名 */
+            $('#UPI').val(localStorage.getItem("MyUPI"));
+            $('#name').val(localStorage.getItem("MyName"));
+            $('#email').val(localStorage.getItem("MyEmail"));
+            $('#Class_Name').html(Class_Name);
+        })
+    </script>
+    <script>
+        var selectedID = ""
+        var BookNo = ""
+        var I_Have_Selected = ""
+        function IScanBook(a) {
+
+            var status_value
+            var disabled_value
+            var is_Selected_byme
+            var checked_staus
+
+            if (a.OData__x662f__x5426__x88ab__x9884__x5b == "是") {
+                status_value = "<span  class='已锁定'>" + (a.OData__x9884__x5b9a__x4eba__x59d3__x54 + a.OData__x9884__x5b9a__x4eba_UPI == inputinfo.name + inputinfo.UPI ? "已预约" : "已锁定") + "</span>";
+                disabled_value = "disabled";
+                checked_staus = 'checked';
+            }
+            else {
+                status_value = `<input type='button'  ID="${a.ID}" class="可预约" value="可预约" onclick="book(${a.ID},'${a.Title}','${formatDate(a.OData__x53ef__x9009__x65e5__x671f_) + " " + a.OData__x6863__x671f__x5907__x6ce8_.Value}','1')">`
+                disabled_value = ""
+            };
+            if (inputinfo.length == 0) {
+                is_Selected_byme = "0"
+            }
+            else {
+
+                if (a.OData__x9884__x5b9a__x4eba__x59d3__x54 + a.OData__x9884__x5b9a__x4eba_UPI == inputinfo.name + inputinfo.UPI) {
+                    is_Selected_byme = "1";
+                    I_Have_Selected = true;
+                }
+                else {
+                    is_Selected_byme = "0"
+                }
+            }
+            ;
+            if (I_Have_Selected) { disabled_value = 'disabled' };
+            return {
+                status: status_value,
+                disabled: disabled_value,
+                border_weight: is_Selected_byme,
+                checked_staus: checked_staus
+
+            };
+
+        };
+        function IScanBook_2(a) {
+
+            var status_value
+            var disabled_value
+            var is_Selected_byme
+            var checked_staus
+
+            if (a.OData__x6863__x671f_2_x662f__x5426__x8 == "是") {
+                status_value = "<span  class='已锁定'>" + (a.OData__x6863__x671f_2_x9884__x5b9a__x41 + a.OData__x6863__x671f_2_x9884__x5b9a__x4 == inputinfo.name + inputinfo.UPI ? "已预约" : "已锁定") + "</span>";
+                disabled_value = "disabled";
+                checked_staus = 'checked';
+            }
+            else {
+                status_value = `<input type='button'  ID="${a.ID}" class="可预约" value="可预约" onclick="book(${a.ID},'${a.Title}','${formatDate(a.OData__x53ef__x9009__x65e5__x671f_) + " " + a.OData__x53ef__x9009__x6863__x671f_2.Value}','2')">`
+                disabled_value = ""
+            };
+            if (inputinfo.length == 0) {
+                is_Selected_byme = "0"
+            }
+            else {
+
+                if (a.OData__x6863__x671f_2_x9884__x5b9a__x41 + a.OData__x6863__x671f_2_x9884__x5b9a__x4 == inputinfo.name + inputinfo.UPI) {
+                    is_Selected_byme = "1";
+                    I_Have_Selected = true;
+                }
+                else {
+                    is_Selected_byme = "0"
+                }
+            }
+            ;
+            if (I_Have_Selected) { disabled_value = 'disabled' };
+            return {
+                status: status_value,
+                disabled: disabled_value,
+                border_weight: is_Selected_byme,
+                checked_staus: checked_staus
+
+            };
+
+        };
+
+        function book(a, b, c, d) {
+            selectedID = a;
+            BookNo = d
+            $('#确认').prop('disabled', true);
+            $('#confirm_Box').css('display', 'block');
+            $('#confirmtext').html('请确认您的预约信息，<br>导师：' + b + '<br>档期：' + c + '<br>主题：<textarea style="padding:8px; border:1px solid red" id="message" name="message" rows="3" cols="50" onchange="Titlechange ()"></textarea>')
+        }
+
+    </script>
+
+
+
+    <script>
+
+        /* 监听登入界面按钮，验证UPI跟姓名 */
+        document.getElementById('Login-Form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            $('.waitting').css('display', 'block');
+            inputinfo =
+            {
+                name: $('#name').val(),
+                UPI: $('#UPI').val(),
+                email: $('#email').val(),
+            };
+
+            $.ajax({
+                url: 'https://prod-60.westus.logic.azure.com:443/workflows/36d98375033345c296f46667e165502c/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lORbd6imDofut_YNiUwoQ5tA5FJf1Y0mtKwVRPV7_Z4&Function=Login&Employee_No=' + inputinfo.UPI + '&Employee_Name=' + inputinfo.name,
+                method: 'GET',
+                success(response) {
+                    myinfo = response; //自动解析JSON为对象 
+                    if (myinfo.length !== 0) {
+                        $('.Login_Div').css('display', 'none');
+                        $('#MainBox').css('display', 'block');
+                        collect_Mentoring_List();
+                        localStorage.setItem("MyUPI", inputinfo.UPI);
+                        localStorage.setItem("MyName", inputinfo.name);
+                        localStorage.setItem("MyEmail", inputinfo.email);
+                        $('.waitting').css('display', 'none');
+
+                    }
+                    else {
+                        alert('您输入的UPI或姓名不存在，请确认后重新输入，谢谢！');
+                        $('.waitting').css('display', 'none');
+                    }
+
+                },
+
+                error(xhr) {
+                    console.error(xhr.status);
+                    alert('网络请求异常，请稍后重试');
+                    $('waitting').css('display', 'none');
+                }
+            });
+        })
+    </script>
+    <script>
+        function datenow() {
+            const now = new Date();
+
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1; // 注意：月份从 0 开始
+            const day = now.getDate();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+
+            return (`${year}-${month}-${day} ${hour}:${minute}:${second}`);
+        }
+    </script>
+</body>
+
+</html>
